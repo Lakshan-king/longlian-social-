@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONGLIAN | 龙联</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#101116;color:#fff;
+min-height:100vh;display:flex;
+align-items:center;justify-content:center;
+padding:20px;transition:.3s
+}
+body.light{background:#f4f4f6;color:#17191f}
+.container{
+width:100%;max-width:420px;
+background:#191b23;padding:30px;
+border-radius:22px;border:1px solid #333;
+}
+.light .container{background:#fff;border-color:#ddd}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.dragon{
+background:#a52b35;padding:10px;
+border-radius:12px;font-size:23px
+}
+h2{letter-spacing:2px;font-size:20px}
+.theme{background:#30323c;color:white;border:0;
+padding:9px;border-radius:10px;cursor:pointer}
+.light .theme{background:#eee;color:#222}
+.heading{text-align:center;margin:35px 0 25px}
+.heading h1{font-size:27px;margin-bottom:10px}
+.heading p{color:#aaa;font-size:14px}
+.tabs{display:flex;gap:10px;margin-bottom:24px}
+.tabs button{
+flex:1;padding:12px;border:1px solid #444;
+border-radius:10px;background:transparent;
+color:inherit;cursor:pointer
+}
+.tabs button.active{background:#a52b35;color:white;border-color:#a52b35}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;margin-bottom:8px}
+input{
+width:100%;padding:14px;border-radius:10px;
+border:1px solid #444;background:#252731;
+color:white;outline:none
+}
+.light input{background:#f5f5f5;color:#17191f;border-color:#ddd}
+input:focus{border-color:#c34b56}
+.primary{
+width:100%;padding:15px;border:0;
+border-radius:10px;background:#a52b35;
+color:white;font-size:15px;font-weight:bold;
+cursor:pointer;margin-top:8px
+}
+.forgot{text-align:right;margin:0 0 20px}
+.forgot button{
+background:none;border:0;color:#d65b65;
+cursor:pointer;font-size:13px
+}
+.languages{margin-top:28px;text-align:center}
+.languages select{
+margin-top:12px;padding:10px;
+border-radius:8px;background:#252731;
+color:white;border:1px solid #444
+}
+.footer{text-align:center;margin-top:25px;
+font-size:11px;color:#999}
+.message{font-size:13px;text-align:center;
+margin-top:15px;color:#e77a83}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top">
+<div class="logo">
+<div class="dragon">龙</div>
+<h2>LONGLIAN</h2>
+</div>
+<button class="theme" onclick="toggleTheme()">☀ / ☾</button>
+</div>
+
+<div class="heading">
+<h1 id="heading">Welcome Back</h1>
+<p id="subtitle">Connect with the world.</p>
+</div>
+
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+<button id="registerTab" onclick="showForm('register')">Sign Up</button>
+</div>
+
+<form id="loginForm" onsubmit="handleSubmit(event,'login')">
+<div class="field">
+<label>Email Address</label>
+<input type="email" placeholder="example@email.com" required>
+</div>
+<div class="field">
+<label>Password</label>
+<input type="password" placeholder="Enter password" required>
+</div>
+<div class="forgot">
+<button type="button" onclick="showForm('forgot')">Forgot Password?</button>
+</div>
+<button class="primary">Login →</button>
+</form>
+
+<form id="registerForm" class="hidden" onsubmit="handleSubmit(event,'register')">
+<div class="field">
+<label>Full Name</label>
+<input type="text" placeholder="Your name" required>
+</div>
+<div class="field">
+<label>Username</label>
+<input type="text" placeholder="@username" required>
+</div>
+<div class="field">
+<label>Email Address</label>
+<input type="email" placeholder="example@email.com" required>
+</div>
+<div class="field">
+<label>Password</label>
+<input type="password" minlength="8" placeholder="At least 8 characters" required>
+</div>
+<button class="primary">Create Account →</button>
+</form>
+
+<form id="forgotForm" class="hidden" onsubmit="handleSubmit(event,'forgot')">
+<div class="field">
+<label>Email Address</label>
+<input type="email" placeholder="Your registered email" required>
+</div>
+<button class="primary">Send Reset Link →</button>
+<button type="button" class="theme" style="width:100%;margin-top:12px" onclick="showForm('login')">Back to Login</button>
+</form>
+
+<p id="message" class="message"></p>
+
+<div class="languages">
+<p style="font-size:13px">Choose Language</p>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="si">සිංහල</option>
+<option value="zh">中文</option>
+</select>
+</div>
+
+<div class="footer">
+LONGLIAN 龙联<br>
+Connect Beyond Boundaries.
+</div>
+</div>
+
+<script>
+let currentForm='login';
+
+function showForm(type){
+currentForm=type;
+['login','register','forgot'].forEach(id=>{
+document.getElementById(id+'Form').classList.toggle('hidden',id!==type);
+});
+document.getElementById('loginTab').classList.toggle('active',type==='login');
+document.getElementById('registerTab').classList.toggle('active',type==='register');
+
+document.getElementById('heading').textContent=
+type==='login'?'Welcome Back':type==='register'?'Join LONGLIAN':'Reset Password';
+
+document.getElementById('subtitle').textContent=
+type==='login'?'Connect with the world.':type==='register'?'Create your social world.':'Recover your account.';
+
+document.getElementById('message').textContent='';
+}
+
+function toggleTheme(){
+document.body.classList.toggle('light');
+}
+
+function handleSubmit(e,type){
+e.preventDefault();
+document.getElementById('message').textContent=
+type==='login'?'Login system will be connected soon.':
+type==='register'?'Account creation will be connected soon.':
+'Password recovery will be connected soon.';
+}
+
+function changeLanguage(){
+const lang=document.getElementById('language').value;
+const translations={
+en:['Welcome Back','Connect with the world.'],
+si:['නැවත සාදරයෙන් පිළිගනිමු','ලෝකය සමඟ සම්බන්ධ වන්න.'],
+zh:['欢迎回来','与世界建立联系。']
+};
+document.getElementById('heading').textContent=translations[lang][0];
+document.getElementById('subtitle').textContent=translations[lang][1];
+}
+</script>
+</body>
+</html>
